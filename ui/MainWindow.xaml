@@ -1,0 +1,311 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Teknisi Checkup Utility" Width="1024" Height="620" MinWidth="880" MinHeight="520" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="False" Background="#0B0D0E" FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <!-- Flat Stok Akuret Color Tokens (No Gradients) -->
+        <SolidColorBrush x:Key="BgBase" Color="#0B0D0E"/>
+        <SolidColorBrush x:Key="BgSidebar" Color="#081816"/>
+        <SolidColorBrush x:Key="BgPanel" Color="#121A1B"/>
+        <SolidColorBrush x:Key="BorderSubtle" Color="#1F2C2B"/>
+        <SolidColorBrush x:Key="Accent" Color="#0A7B64"/>
+        <SolidColorBrush x:Key="AccentHover" Color="#0D9478"/>
+        <SolidColorBrush x:Key="TextPrimary" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="TextSecondary" Color="#D1D5DB"/>
+        <SolidColorBrush x:Key="TextMuted" Color="#6B7280"/>
+        <SolidColorBrush x:Key="StatusSuccess" Color="#10B981"/>
+        <SolidColorBrush x:Key="StatusWarning" Color="#D97706"/>
+        <SolidColorBrush x:Key="StatusDanger" Color="#EF4444"/>
+
+        <!-- Flat Sidebar Navigation Button -->
+        <Style x:Key="NavButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondary}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#121A1B"/>
+                                <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Flat Primary Action Button -->
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Accent}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="{StaticResource AccentHover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Flat Card Border -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{StaticResource BgPanel}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtle}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="Padding" Value="14"/>
+        </Style>
+    </Window.Resources>
+
+    <Border BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="36"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Grid x:Name="TitleBar" Grid.Row="0" Background="{StaticResource BgSidebar}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Border Background="{StaticResource Accent}" Width="20" Height="20" CornerRadius="3" Margin="0,0,8,0">
+                        <TextBlock Text="ST" Foreground="White" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Text="Teknisi Checkup Utility" Foreground="{StaticResource TextPrimary}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="TxtHostLabel" Text="— ready" Foreground="{StaticResource TextMuted}" FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="BtnMinimize" Content="—" Width="38" Height="36" Background="Transparent" Foreground="{StaticResource TextSecondary}" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="BtnMaximize" Content="☐" Width="38" Height="36" Background="Transparent" Foreground="{StaticResource TextSecondary}" BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="BtnClose" Content="✕" Width="38" Height="36" Background="Transparent" Foreground="{StaticResource TextSecondary}" BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Main Body -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="210"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Sidebar -->
+                <Border Grid.Column="0" Background="{StaticResource BgSidebar}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,1,1,0" Padding="10">
+                    <DockPanel LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Top">
+                            <Button x:Name="NavSpec" Content="System &amp; Spec" Style="{StaticResource NavButtonStyle}" Background="{StaticResource Accent}" Foreground="White"/>
+                            <Button x:Name="NavBattery" Content="Battery Health" Style="{StaticResource NavButtonStyle}"/>
+                            <Button x:Name="NavLcd" Content="LCD Dead Pixel Test" Style="{StaticResource NavButtonStyle}"/>
+                            <Button x:Name="NavKbd" Content="Keyboard (100%)" Style="{StaticResource NavButtonStyle}"/>
+                            <Button x:Name="NavAudio" Content="Audio &amp; Mic" Style="{StaticResource NavButtonStyle}"/>
+                            <Button x:Name="NavCam" Content="Webcam Tester" Style="{StaticResource NavButtonStyle}"/>
+                        </StackPanel>
+
+                        <Border DockPanel.Dock="Bottom" Style="{StaticResource CardStyle}" Padding="10" Background="{StaticResource BgBase}">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtStatusBadge" Text="● READY" Foreground="{StaticResource StatusSuccess}" FontSize="10" FontWeight="Bold" FontFamily="Consolas"/>
+                                <TextBlock x:Name="TxtAdminMode" Text="MODE: Checking..." Foreground="{StaticResource TextMuted}" FontSize="10" FontFamily="Consolas" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </DockPanel>
+                </Border>
+
+                <!-- Content Panels -->
+                <Border Grid.Column="1" Background="{StaticResource BgBase}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="0,1,0,0" Padding="20">
+                    <Grid>
+
+                        <!-- 1. System & Spec Panel -->
+                        <StackPanel x:Name="PanelSpec" Visibility="Visible">
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="Hardware Specifications, WLAN &amp; BitLocker" Foreground="{StaticResource TextPrimary}" FontSize="15" FontWeight="SemiBold"/>
+                                <Button x:Name="BtnRefreshSpec" Content="Refresh" Style="{StaticResource PrimaryButtonStyle}" DockPanel.Dock="Right" Padding="12,5"/>
+                            </DockPanel>
+
+                            <UniformGrid Columns="2" Rows="3" Margin="0,0,0,0">
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,8,10">
+                                    <StackPanel>
+                                        <TextBlock Text="PROCESSOR (CPU)" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtCpuName" Text="Loading..." Foreground="{StaticResource TextPrimary}" FontSize="12" FontWeight="Medium" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="TxtCpuDetail" Text="—" Foreground="{StaticResource TextSecondary}" FontSize="11" FontFamily="Consolas" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardStyle}" Margin="4,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="MEMORY (RAM)" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtRamTotal" Text="Loading..." Foreground="{StaticResource TextPrimary}" FontSize="12" FontWeight="Medium" Margin="0,4,0,0"/>
+                                        <TextBlock x:Name="TxtRamDetail" Text="—" Foreground="{StaticResource TextSecondary}" FontSize="11" FontFamily="Consolas" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,8,10">
+                                    <StackPanel>
+                                        <TextBlock Text="STORAGE (NVME / SMART)" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtDiskModel" Text="Loading..." Foreground="{StaticResource TextPrimary}" FontSize="12" FontWeight="Medium" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="TxtDiskHealth" Text="—" Foreground="{StaticResource StatusSuccess}" FontSize="11" FontFamily="Consolas" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardStyle}" Margin="4,0,0,10">
+                                    <StackPanel>
+                                        <TextBlock Text="MODEL &amp; SERIAL NUMBER" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="TxtModel" Text="Loading..." Foreground="{StaticResource TextPrimary}" FontSize="12" FontWeight="Medium" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="TxtSerial" Text="—" Foreground="{StaticResource TextSecondary}" FontSize="11" FontFamily="Consolas" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock Text="WLAN / WI-FI ADAPTER" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="TxtWlanState" Text="—" Foreground="{StaticResource StatusSuccess}" FontSize="10" FontFamily="Consolas" DockPanel.Dock="Right"/>
+                                        </DockPanel>
+                                        <TextBlock x:Name="TxtWlanAdapter" Text="Loading..." Foreground="{StaticResource TextPrimary}" FontSize="12" FontWeight="Medium" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="TxtWlanDetail" Text="—" Foreground="{StaticResource TextSecondary}" FontSize="11" FontFamily="Consolas" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Style="{StaticResource CardStyle}" Margin="4,0,0,0">
+                                    <StackPanel>
+                                        <DockPanel>
+                                            <TextBlock Text="BITLOCKER ENCRYPTION" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold"/>
+                                            <TextBlock x:Name="TxtBitLockerBadge" Text="—" Foreground="{StaticResource StatusWarning}" FontSize="10" FontFamily="Consolas" DockPanel.Dock="Right"/>
+                                        </DockPanel>
+                                        <TextBlock x:Name="TxtBitLockerStatus" Text="Loading..." Foreground="{StaticResource TextPrimary}" FontSize="12" FontWeight="Medium" Margin="0,4,0,0"/>
+                                        <TextBlock x:Name="TxtBitLockerDetail" Text="—" Foreground="{StaticResource TextSecondary}" FontSize="11" FontFamily="Consolas" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <!-- 2. Battery Health Panel -->
+                        <StackPanel x:Name="PanelBattery" Visibility="Collapsed">
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="Real Battery Health (powercfg XML)" Foreground="{StaticResource TextPrimary}" FontSize="15" FontWeight="SemiBold"/>
+                                <Button x:Name="BtnRefreshBattery" Content="Scan Battery" Style="{StaticResource PrimaryButtonStyle}" DockPanel.Dock="Right" Padding="12,5"/>
+                            </DockPanel>
+
+                            <UniformGrid Columns="3" Margin="0,0,0,14">
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="DESIGN CAPACITY" Foreground="{StaticResource TextMuted}" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtBatDesign" Text="— mWh" Foreground="{StaticResource TextPrimary}" FontSize="18" FontWeight="Bold" FontFamily="Consolas" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardStyle}" Margin="4,0,4,0">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="FULL CHARGE CAP" Foreground="{StaticResource TextMuted}" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtBatFull" Text="— mWh" Foreground="{StaticResource Accent}" FontSize="18" FontWeight="Bold" FontFamily="Consolas" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardStyle}" Margin="8,0,0,0">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="CYCLE COUNT" Foreground="{StaticResource TextMuted}" FontSize="10" HorizontalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtBatCycles" Text="—" Foreground="{StaticResource StatusSuccess}" FontSize="18" FontWeight="Bold" FontFamily="Consolas" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+
+                            <Border Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <TextBlock Text="Actual Battery Health" Foreground="{StaticResource TextSecondary}" FontSize="12" FontWeight="Medium"/>
+                                        <TextBlock x:Name="TxtBatHealthPct" Text="—%" Foreground="{StaticResource StatusSuccess}" FontSize="12" FontWeight="Bold" FontFamily="Consolas" DockPanel.Dock="Right"/>
+                                    </DockPanel>
+                                    <ProgressBar x:Name="BarBatHealth" Height="12" Minimum="0" Maximum="100" Value="0" Background="{StaticResource BgBase}" Foreground="{StaticResource Accent}" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1"/>
+                                    <TextBlock x:Name="TxtBatWear" Text="Wear Level: —%" Foreground="{StaticResource TextMuted}" FontSize="11" FontFamily="Consolas" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 3. LCD Test Panel -->
+                        <StackPanel x:Name="PanelLcd" Visibility="Collapsed">
+                            <TextBlock Text="LCD Dead Pixel &amp; Backlight Bleed Test" Foreground="{StaticResource TextPrimary}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                            <Border Style="{StaticResource CardStyle}" Padding="32">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="Opens a fullscreen, borderless, TopMost window cycling solid colors." Foreground="{StaticResource TextSecondary}" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                                    <TextBlock Text="Click / Space / Right Arrow to cycle colors • ESC to exit" Foreground="{StaticResource TextMuted}" FontSize="11" FontFamily="Consolas" HorizontalAlignment="Center" Margin="0,0,0,18"/>
+                                    <Button x:Name="BtnLaunchLcd" Content="Launch Fullscreen LCD Test" Style="{StaticResource PrimaryButtonStyle}" Width="220"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 4. Keyboard Test Panel -->
+                        <StackPanel x:Name="PanelKbd" Visibility="Collapsed">
+                            <DockPanel Margin="0,0,0,14">
+                                <TextBlock Text="Live Keyboard Matrix Tester (100% Layout)" Foreground="{StaticResource TextPrimary}" FontSize="15" FontWeight="SemiBold"/>
+                                <Button x:Name="BtnLaunchKbd" Content="Open 100% Tester" Style="{StaticResource PrimaryButtonStyle}" DockPanel.Dock="Right" Padding="12,5"/>
+                            </DockPanel>
+                            <Border Style="{StaticResource CardStyle}" Padding="32">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="Tests Function row (F1–F12), Alphanumeric, Navigation/Arrows, and full Numpad." Foreground="{StaticResource TextSecondary}" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                                    <TextBlock Text="Each pressed key turns solid #10B981 (green)." Foreground="{StaticResource TextMuted}" FontSize="11" FontFamily="Consolas" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 5. Audio Test Panel -->
+                        <StackPanel x:Name="PanelAudio" Visibility="Collapsed">
+                            <TextBlock Text="Stereo Speaker (L/R) &amp; Mic Check" Foreground="{StaticResource TextPrimary}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                            <UniformGrid Columns="2">
+                                <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="SPEAKER CHANNEL TEST" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <Button x:Name="BtnTestLeft" Content="Test Left (L)" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0"/>
+                                            <Button x:Name="BtnTestRight" Content="Test Right (R)" Style="{StaticResource PrimaryButtonStyle}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <Border Style="{StaticResource CardStyle}" Margin="4,0,0,0">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <TextBlock Text="MICROPHONE STATUS" Foreground="{StaticResource TextMuted}" FontSize="10" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,0,0,12"/>
+                                        <TextBlock x:Name="TxtMicStatus" Text="Ready — Default Capture Device" Foreground="{StaticResource StatusSuccess}" FontSize="12" FontFamily="Consolas" HorizontalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <!-- 6. Webcam Panel -->
+                        <StackPanel x:Name="PanelCam" Visibility="Collapsed">
+                            <TextBlock Text="Webcam &amp; Shutter Tester" Foreground="{StaticResource TextPrimary}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,14"/>
+                            <Border Style="{StaticResource CardStyle}" Padding="32">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="Downloads the portable webcam executable to %TEMP%, runs it, and deletes it on exit." Foreground="{StaticResource TextSecondary}" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,6"/>
+                                    <TextBlock Text="No SMB auth prompts required." Foreground="{StaticResource TextMuted}" FontSize="11" FontFamily="Consolas" HorizontalAlignment="Center" Margin="0,0,0,18"/>
+                                    <Button x:Name="BtnLaunchCam" Content="Launch Webcam Tester" Style="{StaticResource PrimaryButtonStyle}" Width="220"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

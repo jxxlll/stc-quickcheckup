@@ -1,0 +1,11 @@
+services:
+  teknisi-checkup:
+    image: nginx:alpine
+    container_name: teknisi-checkup
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./public:/usr/share/nginx/html:ro
+      - ./ui:/usr/share/nginx/html/ui:ro

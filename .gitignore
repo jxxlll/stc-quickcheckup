@@ -1,0 +1,13 @@
+# Ignore portable webcam executables while keeping directory tracked
+public/bin/*.exe
+public/bin/*.zip
+!public/bin/.gitkeep
+
+# Exclude blueprint files from the repo
+flat-wpf-main-window-ui.md
+project-readme.md
+service-blueprint.md
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
